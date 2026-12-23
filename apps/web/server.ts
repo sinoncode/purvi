@@ -30,7 +30,7 @@ const isDevelopment = process.env.NODE_ENV === 'development';
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? '::';
 const appDirectory = path.dirname(fileURLToPath(import.meta.url));
-const buildDirectory = path.resolve(appDirectory, '../../dist/apps/web');
+const buildDirectory = path.resolve(appDirectory, 'build');
 const serverAppEntry = path.join(appDirectory, 'server/app.ts');
 const prebundleEntry = path.join(appDirectory, 'server/prebundle-deps.ts');
 const PREBUNDLE_TIMEOUT_MS = 60 * 1000; // 60 seconds
