@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { AllowedEditorOrigins } from './plugins/horizons-runtime/editor-origins.js';
+import netlifyReactRouter from '@netlify/vite-plugin-react-router';
 import horizonsRuntimePlugin from './plugins/horizons-runtime/vite-plugin-horizons-runtime.js';
 import sessionJournalPlugin from './plugins/session-journal/vite-plugin-session-journal.js';
 import editModeDevPlugin from './plugins/visual-editor/vite-plugin-edit-mode.js';
@@ -104,5 +105,6 @@ export default defineConfig({
 		devHeadersPlugin(),
 		domainCheckoutDevPlugin,
 		reactRouter(),
+		netlifyReactRouter(),
 	],
 });

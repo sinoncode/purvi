@@ -4,6 +4,7 @@
 node_modules/
 dist/
 apps/web/build/
+apps/web/.netlify/
 apps/pocketbase/pb_data/
 apps/pocketbase/pocketbase
 vault/sessions/
