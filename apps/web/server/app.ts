@@ -6,9 +6,19 @@
  * app's code is imported from here, not from `server.ts`.
  */
 import { createRequestHandler } from '@react-router/express';
+import { createRequestHandler as createWebRequestHandler } from 'react-router';
 import express from 'express';
 import { createRealtimeServer } from '@/lib/realtime.server';
 import { realtime as realtimeDefinition } from '@/realtime/handler.server';
+
+const handleWebRequest = createWebRequestHandler(
+	() => import('virtual:react-router/server-build'),
+	process.env.NODE_ENV,
+);
+
+export default function handleRequest(request: Request): Promise<Response> {
+	return handleWebRequest(request);
+}
 
 export const app = express();
 

@@ -288,6 +288,34 @@ const resolveHandlers = (
 };
 
 export const createRealtimeServer = ({ definition }: { definition: RealtimeDefinition | null }): RealtimeServer => {
+	if (!definition) {
+		const handleUpgrade: RealtimeServer['handleUpgrade'] = ({ request, socket }) => {
+			let url: URL;
+
+			try {
+				url = new URL(request.url ?? '/', 'http://localhost');
+			} catch {
+				socket.on('error', logSocketError);
+				rejectUpgrade(socket, 400, 'Bad Request');
+
+				return true;
+			}
+
+			const protocol = request.headers[WEBSOCKET_PROTOCOL_HEADER]?.toString() ?? '';
+
+			if (url.pathname !== REALTIME_PATH || VITE_HMR_PROTOCOLS.has(protocol)) {
+				return false;
+			}
+
+			socket.on('error', logSocketError);
+			rejectUpgrade(socket, 404, 'Not Found');
+
+			return true;
+		};
+
+		return { handleUpgrade, close: () => undefined };
+	}
+
 	const serverLimits: RealtimeServerLimits = { ...DEFAULT_SERVER_LIMITS, ...definition?.limits };
 	const webSocketServer = new WebSocketServer({ noServer: true, maxPayload: MAX_PAYLOAD_BYTES });
 	const rooms = new Map<string, Room>();
