@@ -180,6 +180,45 @@ body:has(.detail-dialog) [data-state=open][class*='fixed'][class*='inset-0'],bod
 @keyframes panel-arrive { from { transform: translateY(8px); opacity: .3; } to { transform: translateY(0); opacity: 1; } }
 @media (hover:hover) and (min-width:1024px) { .direction-grid:has(.detail-card:hover) > .reveal-layer:not(:hover),.services-grid:has(.detail-card:hover) > .reveal-layer:not(:hover),.quality-grid:has(.detail-card:hover) > .reveal-layer:not(:hover),.methodology-grid:has(.detail-card:hover) > .reveal-layer:not(:hover),.project-grid:has(.detail-card:hover) > div:not(:hover) { opacity: .55; } }
 @media (min-width:1921px) { .hero-layout { min-height: 850px; }.intelligence-heading h2 { font-size: 42px; }.panel-title { font-size: 16px; }.panel-title > span { font-size: 11px; }.intelligence-chart { height: 260px; }.value-bars > div > div:first-child { font-size: 12px; }.value-bars { gap: 23px; }.chart-legend strong { font-size: 23px; }.simulation-label { font-size: 14px; }.simulation-label small { font-size: 11px; } }
+
+#home { --ambient-image: url('/images/marriott-hotel.webp'); }
+.intelligence-section { --ambient-image: url('/images/central-university.webp'); }
+.direction-section { --ambient-image: url('/images/pallacia-jaipur.webp'); }
+.projects-section { --ambient-image: url('/images/kingsbury-hotel.webp'); }
+.quality-section { --ambient-image: url('/images/taj-pushkar.webp'); }
+.contact-section { --ambient-image: url('/images/radisson-hotel.webp'); }
+#home::before,.intelligence-section::before,.direction-section::before,.projects-section::before,.quality-section::before,.contact-section::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; background-image: linear-gradient(105deg,#071626ed 0%,#071626d4 48%,#071626a8 100%),var(--ambient-image); background-size: cover; background-position: center; opacity: .36; transform: scale(1.04); animation: ambient-pan 44s ease-in-out infinite alternate; }
+section:not(.scene-active)::before { animation-play-state: paused; }
+.hero-visual { perspective: 1100px; }
+.hero-image-frame { transform-style: preserve-3d; will-change: transform; }
+.site-header,.header-contact,.action-link,.detail-card,.tool-chip,.project-card,.depth-controls > button,.form-field input,.form-field textarea { transition-timing-function: cubic-bezier(.22,1,.36,1); }
+.site-header { transition: background-color .35s ease, box-shadow .35s ease; }
+.desktop-nav a,.contact-details a { transition: color .25s ease; }
+.header-contact,.action-link { transition: transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,filter .3s ease; }
+.detail-card { transition-duration: .42s; }
+.hero-badge { transition: border-color .35s ease,box-shadow .35s ease,background-color .35s ease; }
+.media-panel img { transition: transform 1.1s cubic-bezier(.22,1,.36,1),filter .7s ease; }
+.project-card:hover .project-image .media-panel { transform: none; }
+.reveal-layer { backface-visibility: hidden; }
+@keyframes ambient-pan { from { transform: scale(1.04) translate3d(-.35%,0,0); } to { transform: scale(1.09) translate3d(.35%,.6%,0); } }
+@media (hover:hover) and (pointer:fine) {
+ .header-contact:hover,.action-link:hover { transform: translateY(-2px); }
+ .project-card:hover .media-panel img,.about-visual:hover .media-panel img,.capabilities-visual:hover .media-panel img { transform: scale(1.055); }
+ .hero-visual:hover .hero-badge { border-color: #f5ad18a6; box-shadow: 0 16px 55px #06132288,inset 0 1px 0 #ffffff20; }
+ .tool-chip:hover { transform: translateY(-3px); }
+ .depth-controls > button:hover { transform: translateY(-2px); }
+}
+@media (max-width:767px) {
+ #home::before,.intelligence-section::before,.direction-section::before,.projects-section::before,.quality-section::before,.contact-section::before { opacity: .24; }
+ .hero-layout { grid-template-columns: minmax(0,1fr); }
+ .hero-copy { min-width: 0; }
+ .hero h1 { max-width: 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+ html { scroll-behavior: auto; }
+ #home::before,.intelligence-section::before,.direction-section::before,.projects-section::before,.quality-section::before,.contact-section::before { animation: none; transform: none; }
+ .hero-image-frame { will-change: auto; }
+}
 @media (max-width:1023px) { .hero-layout { gap: 35px; min-height: 640px; }.intelligence-grid { grid-template-columns: 1fr 1fr; }.project-value-panel { grid-column: 1/-1; }.value-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }.simulation-grid { grid-template-columns: 1fr 1fr; }.depth-card { width: 230px; left: calc(50% - 115px); }.quality-grid .detail-card { padding: 18px; }.direction-grid .detail-card { padding: 20px; } }
 @media (max-width:767px) { .hero-layout { min-height: 0; gap: 62px; }.intelligence-section { padding-block: 48px; }.intelligence-heading { align-items: start; flex-direction: column; gap: 15px; }.intelligence-grid { gap: 14px; }.dashboard-panel { padding: 16px; }.panel-title { flex-direction: column; gap: 6px; }.panel-title > span { text-align: left; }.intelligence-chart { height: 155px; }.donut-chart::after { width: 145px; height: 145px; inset: 5px calc(50% - 72px); }.chart-legend { flex-direction: column; gap: 12px; }.chart-legend > div { font-size: 9px; }.chart-legend strong { font-size: 17px; }.simulation-grid { gap: 14px; }.simulation-grid .dashboard-panel { padding: 14px; }.value-bars > div > div:first-child { font-size: 9px; }.floating-objects svg:nth-child(2n) { display: none; }.living-background { opacity: .1; }.mobile-card-stack { overflow: hidden; position: relative; padding: 12px 0; min-width: 0; touch-action: pan-y; }.mobile-card-stack .stack-track { display: flex; gap: 16px; position: relative; margin-top: 28px; transform: translateX(calc(var(--stack-index) * (100% + 16px) * -1)); transition: transform .45s cubic-bezier(.22,1,.36,1); }.mobile-card-stack .stack-track > .reveal-layer { flex: 0 0 100%; width: 100%; }.mobile-card-stack .detail-card { min-height: 245px; padding: 30px; border: 1px solid #f5ad1840; }.mobile-card-stack .detail-card h3 { font-size: 20px; }.mobile-card-stack .detail-card > p { font-size: 13px; }.methodology-grid::before { display: none; }.stack-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 24px; }.stack-controls > div { display: flex; }.stack-controls > div button { width: 30px; height: 44px; display: grid; place-items: center; background: none; border: 0; }.dark-section .stack-controls > button { background: #0d2940; color: #fff; border-color: #38bdf845; }.dark-section .stack-controls > div button span { background: #b6ccdd55; }.dark-section .stack-controls > div button[aria-current=true] span { background: var(--gold); }.depth-carousel { height: 280px; margin-inline: -20px; }.depth-card { width: 230px; left: calc(50% - 115px); transform: translateX(calc(var(--depth) * 185px)) translateZ(calc(var(--distance) * -100px)) rotateY(calc(var(--depth) * -16deg)) scale(calc(1 - var(--distance) * .12)); }.depth-card[style*='--distance: 2'] { visibility: hidden; }.depth-controls { flex-wrap: wrap; gap: 8px; }.depth-dots button { width: 18px; }.depth-controls > .depth-pause { min-width: 90px; }.detail-dialog { width: calc(100% - 24px); }.detail-drawer { border-radius: 10px 10px 0 0!important; }.odometer-digit { width: .65em; }.about-visual::before,.capabilities-visual::before { right: -8px; }.modal-tab-list { gap: 10px; } }
 @media (max-width:479px) { .intelligence-grid { grid-template-columns: 1fr; }.intelligence-chart { height: 195px; }.donut-chart::after { width: 185px; height: 185px; inset: 5px calc(50% - 92px); }.chart-legend { flex-direction: row; }.panel-title { flex-direction: row; }.value-bars { grid-template-columns: 1fr; gap: 18px; }.simulation-grid { grid-template-columns: 1fr 1fr; gap: 10px; }.simulation-label { font-size: 10px; }.simulation-label small { font-size: 8px; }.simulation-grid .dashboard-panel { padding: 12px 10px; }.depth-dots { order: 4; width: 100%; justify-content: center; }.depth-dots button { width: 26px; }.depth-controls { gap: 18px; }.intelligence-source { font-size: 8px; }.quality-grid .detail-card { padding: 26px; }.modal-project-footer .action-link { gap: 10px; font-size: 10px; } }
