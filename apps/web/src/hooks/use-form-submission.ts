@@ -14,8 +14,8 @@ type AgentSubmitEvent = Event & { agentInvoked?: boolean; respondWith?: (result:
 
 type FormSubmissionOptions = {
 	/**
-	 * Where the values go. Throw to report failure: a PocketBase validation error
-	 * fills `fieldErrors` per field, anything else sets `isError` alone.
+	 * Where the values go. Throw to report failure: field-shaped validation
+	 * responses fill `fieldErrors` per field, anything else sets `isError`.
 	 */
 	submit: (values: FormValues, formData: FormData) => Promise<unknown>;
 	/** Clear the inputs after a successful send. */
@@ -42,7 +42,7 @@ const toValues = (formData: FormData): FormValues => {
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 
-/** PocketBase answers a failed create with `response.data[field].message`. */
+/** Read field validation messages from a structured API response. */
 const fieldErrorsFrom = (error: unknown): FieldErrors => {
 	const data = isRecord(error) && isRecord(error.response) ? error.response.data : null;
 
@@ -71,9 +71,8 @@ const HONEYPOT_STYLE = {
  * RSVP. It owns sending, status and errors; the site owns every field, label,
  * message and the layout.
  *
- *   // the public write-only collection the pocketbase skill describes
  *   const form = useFormSubmission({
- *     submit: (_values, data) => pb.collection('enquiries').create(data),
+ *     submit: (values) => fetch('/api/enquiries', { method: 'POST', body: JSON.stringify(values) }),
  *     agentTool: { name: 'send_enquiry', description: 'Send a message to the studio. They reply by email within a day.' },
  *   });
  *

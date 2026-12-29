@@ -599,9 +599,6 @@ if (typeof window !== 'undefined') {
 		// An appointment email link the store refuses (expired, invalid or already gone) or a
 		// time taken since it was listed: the appointment dialog shows the visitor what happened.
 		[/\/store\/[^/]+\/appointments\//i, /token_(expired|invalid|payload_invalid)|Appointment not found|Order token not found|Cannot (cancel|reschedule)\b|New appointment time must be in the future/],
-		// The PocketBase SDK re-establishes its SSE subscription itself after a restart
-		// or token refresh; the rejected reconnect attempts in between are churn.
-		[/hcgi\/platform\/api\/realtime/i, /Invalid realtime client|previous request authorization/i],
 		// Auth endpoints have tight brute-force limits that testing a login flow trips.
 		// Only there is a 429 benign: anywhere else it is almost always a fetch loop
 		// in app code (the general limit is 200 requests per 5 minutes), so it must
